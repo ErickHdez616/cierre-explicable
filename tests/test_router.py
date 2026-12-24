@@ -70,6 +70,16 @@ class Selection(unittest.TestCase):
                     accepted += 1
         self.assertEqual(accepted, 1470)
 
+    def test_difference_needs_two_cuts_even_when_a_single_reference_is_valid(self):
+        item = next(row for row in independent['questions'] if row['id'] == 'B03')
+        saved = next(row for row in independent['choices'] if row['id'] == item['id'])
+        self.assertIsNone(resolve(saved, reports, item['id']))
+        earlier = resolve(baseline(item), reports, item['id'])
+        self.assertEqual((earlier['day'], earlier['field'], earlier['amount']),
+                         ('2026-11-30', 'overdue', 3436501))
+        later = resolve(dict(saved, day='2026-12-07', key='overdue'), reports, item['id'])
+        self.assertEqual(later['amount'] - earlier['amount'], 150000)
+
     def test_no_report_changes_when_replaying_questions(self):
         for r in answers + independent['choices']:
             resolve(r, reports, r['id'])

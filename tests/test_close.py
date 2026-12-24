@@ -1,7 +1,10 @@
 """Tests are independent from the browser view and use integer cents."""
 from copy import deepcopy
 from datetime import date, timedelta
+import csv
 import json
+import subprocess
+import sys
 import unittest
 
 from close import DATES, ROOT, load, report, select_rows, verify
@@ -170,6 +173,38 @@ class Cutoff(unittest.TestCase):
             broken[key] += 1
             with self.subTest(key=key), self.assertRaises(ValueError):
                 verify(invoices, events, report_['rows'], broken, report_['bands'])
+
+    def test_example_file_and_default_cli_reproduce_the_same_december_report(self):
+        def run(*options):
+            cmd = [sys.executable, '-B', '-X', 'utf8', 'close.py', *options, '--as-of', DATES[1]]
+            return json.loads(subprocess.run(cmd, cwd=ROOT, check=True, capture_output=True).stdout)
+
+        explicit = run('--file', 'example.json')
+        self.assertEqual(explicit, run())
+        self.assertEqual(explicit, self.result(DATES[1]))
+
+    def test_overdue_change_is_explained_by_six_distinct_invoices(self):
+        before, after = (self.result(day) for day in DATES[:2])
+        previous = {row['id']: row['overdue'] for row in before['rows']}
+        delta = {row['id']: row['overdue'] - previous.get(row['id'], 0)
+                 for row in after['rows'] if row['overdue'] != previous.get(row['id'], 0)}
+        self.assertEqual(delta, {'F01': -200000, 'F05': -750000, 'F09': -460000,
+                                 'F11': 1150000, 'F12': 120000, 'F13': 290000})
+        self.assertEqual(sum(v for v in delta.values() if v > 0), 1560000)
+        self.assertEqual(sum(v for v in delta.values() if v < 0), -1410000)
+        self.assertEqual(sum(delta.values()), after['totals']['overdue'] - before['totals']['overdue'])
+
+    def test_csv_has_one_exact_row_per_cutoff_and_invoice(self):
+        with (ROOT / 'docs/snapshots.csv').open(encoding='utf-8-sig', newline='') as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 50)
+        self.assertEqual(len({(r['cutoff'], r['id']) for r in rows}), 50)
+        columns = 'id store issued due cents paid credits balance excess overdue days band'.split()
+        expected = []
+        for day in DATES:
+            for row in self.result(day)['rows']:
+                expected.append({'cutoff': day, **{k: str(row[k]) for k in columns}})
+        self.assertEqual(rows, expected)
 
     def test_served_views_equal_rebuilt_data(self):
         a = json.loads((ROOT / 'docs/snapshots.json').read_text(encoding='utf-8'))

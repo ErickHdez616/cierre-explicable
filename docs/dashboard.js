@@ -1,3 +1,5 @@
+import {checkAbstention,explainAbstention} from './feedback.mjs'
+
 const $=id=>document.getElementById(id)
 const text=(id,s)=>{$(id).textContent=s}
 const el=(type,s='',style='')=>{
@@ -124,9 +126,9 @@ function lab(){
  const j=$('question').selectedIndex,x=selected(),f=fact(x.day,x.key)
  text('phrase',questions[j].question)
  text('batch',x.id+' / '+(j<40?'Primer lote':'Lote independiente'))
- text('savedTitle',f?f.label:'Sin indicador elegido')
- text('savedAmount',f?f.value:'Aclarar')
- text('meaning',f?'Corte del '+longDate(x.day)+' de 2026. Todas las sucursales.':'No se seleccionó una cifra. Revisa si la solicitud requiere más datos, otro cálculo o una fecha concreta.')
+ text('savedTitle',f?f.label:'Elección guardada')
+ text('savedAmount',f?f.value:'Sin cifra')
+ text('meaning',f?'Corte del '+longDate(x.day)+' de 2026. Todas las sucursales.':'Nota del taller. '+explainAbstention(x.id))
  text('reference',f?f.ref:'day = null  /  key = null')
  $('source').hidden=!f
  $('proposedDay').value=''
@@ -138,9 +140,9 @@ function review(){
  const x=selected(),d=$('proposedDay').value,k=$('metric').value
  if(!d||!k){text('checkText','Completa las dos selecciones.');return}
  const skip=d==='none'&&k==='none'
- if(skip){text('checkText',x.day?'Revisa el pedido. En esta prueba hay un indicador y un corte disponibles.':'Coincide con la clave. Haría falta precisar el alcance.');return}
+ if(skip){text('checkText',checkAbstention(x,info,money));return}
  const f=fact(d,k)
- if(!f){text('checkText','Para pedir aclaración, marca esa opción en los dos campos.');return}
+ if(!f){text('checkText','Para abstenerte, marca «Sin selección» en los dos campos.');return}
  text('checkText',f.label+' · '+longDate(d)+' · '+f.value+'. '+(d===x.day&&k===x.key?'Coincide con la referencia esperada.':'El dato existe, pero la referencia difiere de la esperada. Revisa periodo, unidad y alcance.'))
 }
 function example(){
@@ -181,7 +183,7 @@ async function start(){
  if(questions.some(q=>q.id===initial.get('q')))$('question').value=initial.get('q')
  for(const field of ['proposedDay','metric']){
   opt(field,'','Elegir')
-  opt(field,'none','Pedir aclaración')
+  opt(field,'none','Sin selección')
   $(field).onchange=()=>text('checkText','')
  }
  for(const d of info)opt('proposedDay',d.day,dayLabels[d.day]+' 2026')

@@ -54,4 +54,5 @@ Verifiqué los importes de referencia del CSV con SQL, Python y la primera fecha
 
 - Explica la diferencia entre montos pendientes y montos vencidos. Para el 7 de diciembre se esperan $51,305.48 y $35,865.01 respectivamente.
 - Localiza F09 y describe por qué un pago del 29 de noviembre no figuraba en el primer corte. La captura fue el 3 de diciembre.
-- Escoge la pregunta B03 del [ejercicio de interpretación](https://erickhdez616.github.io/cierre-explicable/?q=B03#laboratorio). La diferencia de vencido entre dos fechas se obtiene restando $34,365.01 a $35,865.01. El indicador subió $1,500. El selector de IA se limita a una cifra de un solo corte, así que aquí debe abstenerse.
+- Escoge la pregunta B03 del [ejercicio de interpretación](https://erickhdez616.github.io/cierre-explicable/?q=B03#laboratorio). Están claras las fechas y el indicador. El selector solo admite una cifra de un corte. Elige **Sin selección** en los dos campos y pulsa **Comprobar**. El ejercicio aparte resta $34,365.01 del 30 de noviembre a $35,865.01 del 7 de diciembre. El vencido subió $1,500. La respuesta guardada conserva ambos campos vacíos.
+- Contrasta B03 con Q20. En Q20 sí hace falta preguntar por la fecha. En B03 corresponde calcular la diferencia sin pedir que repitan la solicitud.
