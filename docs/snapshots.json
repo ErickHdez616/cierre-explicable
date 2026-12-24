@@ -1,0 +1,1616 @@
+[
+  {
+    "day": "2026-11-30",
+    "totals": {
+      "cents": 10801074,
+      "paid": 4453574,
+      "credits": 133499,
+      "balance": 6249001,
+      "overdue": 3436501,
+      "excess": 35000,
+      "held": 156000,
+      "retries": 1,
+      "documents": 15,
+      "open": 12,
+      "past": 7,
+      "unapplied": 2,
+      "posted": 16
+    },
+    "bands": {
+      "current": 2812500,
+      "1-30": 1271501,
+      "31-60": 750000,
+      "61-90": 915000,
+      "91+": 500000
+    },
+    "rows": [
+      {
+        "id": "F01",
+        "store": "Norte",
+        "issued": "2026-07-05",
+        "due": "2026-08-31",
+        "cents": 1250050,
+        "paid": 650050,
+        "credits": 100000,
+        "entries": 3,
+        "days": 91,
+        "net": 500000,
+        "balance": 500000,
+        "excess": 0,
+        "overdue": 500000,
+        "band": "91+",
+        "items": [
+          {
+            "id": "P01",
+            "invoice": "F01",
+            "posted": "2026-08-15",
+            "recorded": "2026-08-15",
+            "cents": 420000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "P02",
+            "invoice": "F01",
+            "posted": "2026-10-02",
+            "recorded": "2026-10-02",
+            "cents": 230050,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N01",
+            "invoice": "F01",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 100000,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "store": "Sur",
+        "issued": "2026-07-22",
+        "due": "2026-09-01",
+        "cents": 840000,
+        "paid": 120000,
+        "credits": 0,
+        "entries": 1,
+        "days": 90,
+        "net": 720000,
+        "balance": 720000,
+        "excess": 0,
+        "overdue": 720000,
+        "band": "61-90",
+        "items": [
+          {
+            "id": "P03",
+            "invoice": "F02",
+            "posted": "2026-10-05",
+            "recorded": "2026-10-05",
+            "cents": 120000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "store": "Centro",
+        "issued": "2026-08-10",
+        "due": "2026-09-10",
+        "cents": 390000,
+        "paid": 390000,
+        "credits": 0,
+        "entries": 1,
+        "days": 81,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P04",
+            "invoice": "F03",
+            "posted": "2026-09-09",
+            "recorded": "2026-09-09",
+            "cents": 390000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "store": "Norte",
+        "issued": "2026-09-01",
+        "due": "2026-09-30",
+        "cents": 275000,
+        "paid": 80000,
+        "credits": 0,
+        "entries": 1,
+        "days": 61,
+        "net": 195000,
+        "balance": 195000,
+        "excess": 0,
+        "overdue": 195000,
+        "band": "61-90",
+        "items": [
+          {
+            "id": "P05",
+            "invoice": "F04",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 80000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "store": "Sur",
+        "issued": "2026-09-22",
+        "due": "2026-10-01",
+        "cents": 750000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 2,
+        "days": 60,
+        "net": 750000,
+        "balance": 750000,
+        "excess": 0,
+        "overdue": 750000,
+        "band": "31-60",
+        "items": [
+          {
+            "id": "P06",
+            "invoice": "F05",
+            "posted": "2026-11-15",
+            "recorded": "2026-11-15",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "R01",
+            "invoice": "F05",
+            "posted": "2026-11-22",
+            "recorded": "2026-11-22",
+            "cents": 250000,
+            "kind": "reverse",
+            "undo": "P06"
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "store": "Centro",
+        "issued": "2026-10-02",
+        "due": "2026-10-30",
+        "cents": 1875025,
+        "paid": 1875025,
+        "credits": 15000,
+        "entries": 2,
+        "days": 31,
+        "net": -15000,
+        "balance": 0,
+        "excess": 15000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P07",
+            "invoice": "F06",
+            "posted": "2026-11-20",
+            "recorded": "2026-11-20",
+            "cents": 1875025,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N02",
+            "invoice": "F06",
+            "posted": "2026-11-21",
+            "recorded": "2026-11-21",
+            "cents": 15000,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "store": "Norte",
+        "issued": "2026-10-13",
+        "due": "2026-10-31",
+        "cents": 520000,
+        "paid": 540000,
+        "credits": 0,
+        "entries": 1,
+        "days": 30,
+        "net": -20000,
+        "balance": 0,
+        "excess": 20000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P08",
+            "invoice": "F07",
+            "posted": "2026-11-25",
+            "recorded": "2026-11-25",
+            "cents": 540000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F08",
+        "store": "Sur",
+        "issued": "2026-10-25",
+        "due": "2026-11-11",
+        "cents": 218499,
+        "paid": 118499,
+        "credits": 18499,
+        "entries": 2,
+        "days": 19,
+        "net": 81501,
+        "balance": 81501,
+        "excess": 0,
+        "overdue": 81501,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P09",
+            "invoice": "F08",
+            "posted": "2026-11-26",
+            "recorded": "2026-11-26",
+            "cents": 118499,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N03",
+            "invoice": "F08",
+            "posted": "2026-11-27",
+            "recorded": "2026-11-27",
+            "cents": 18499,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F09",
+        "store": "Centro",
+        "issued": "2026-11-01",
+        "due": "2026-11-15",
+        "cents": 460000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": 15,
+        "net": 460000,
+        "balance": 460000,
+        "excess": 0,
+        "overdue": 460000,
+        "band": "1-30",
+        "items": []
+      },
+      {
+        "id": "F10",
+        "store": "Norte",
+        "issued": "2026-11-02",
+        "due": "2026-11-29",
+        "cents": 830000,
+        "paid": 100000,
+        "credits": 0,
+        "entries": 1,
+        "days": 1,
+        "net": 730000,
+        "balance": 730000,
+        "excess": 0,
+        "overdue": 730000,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P10",
+            "invoice": "F10",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 100000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F11",
+        "store": "Sur",
+        "issued": "2026-11-05",
+        "due": "2026-11-30",
+        "cents": 1480000,
+        "paid": 330000,
+        "credits": 0,
+        "entries": 1,
+        "days": 0,
+        "net": 1150000,
+        "balance": 1150000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P11",
+            "invoice": "F11",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 330000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "store": "Centro",
+        "issued": "2026-11-09",
+        "due": "2026-12-01",
+        "cents": 120000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": -1,
+        "net": 120000,
+        "balance": 120000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": []
+      },
+      {
+        "id": "F13",
+        "store": "Norte",
+        "issued": "2026-11-16",
+        "due": "2026-12-05",
+        "cents": 290000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": -5,
+        "net": 290000,
+        "balance": 290000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": []
+      },
+      {
+        "id": "F14",
+        "store": "Sur",
+        "issued": "2026-11-22",
+        "due": "2026-12-15",
+        "cents": 960000,
+        "paid": 250000,
+        "credits": 0,
+        "entries": 1,
+        "days": -15,
+        "net": 710000,
+        "balance": 710000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P12",
+            "invoice": "F14",
+            "posted": "2026-11-28",
+            "recorded": "2026-11-28",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F15",
+        "store": "Centro",
+        "issued": "2026-11-30",
+        "due": "2026-12-29",
+        "cents": 542500,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": -29,
+        "net": 542500,
+        "balance": 542500,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": []
+      }
+    ],
+    "held": [
+      {
+        "id": "P13",
+        "invoice": null,
+        "posted": "2026-11-24",
+        "recorded": "2026-11-24",
+        "cents": 81000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "missing"
+      },
+      {
+        "id": "P14",
+        "invoice": "F99",
+        "posted": "2026-11-27",
+        "recorded": "2026-11-27",
+        "cents": 75000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "unknown"
+      }
+    ]
+  },
+  {
+    "day": "2026-12-07",
+    "totals": {
+      "cents": 11735121,
+      "paid": 6506074,
+      "credits": 133499,
+      "balance": 5130548,
+      "overdue": 3586501,
+      "excess": 35000,
+      "held": 156000,
+      "retries": 1,
+      "documents": 17,
+      "open": 12,
+      "past": 8,
+      "unapplied": 2,
+      "posted": 21
+    },
+    "bands": {
+      "current": 1544047,
+      "1-30": 2371501,
+      "31-60": 0,
+      "61-90": 195000,
+      "91+": 1020000
+    },
+    "rows": [
+      {
+        "id": "F01",
+        "store": "Norte",
+        "issued": "2026-07-05",
+        "due": "2026-08-31",
+        "cents": 1250050,
+        "paid": 850050,
+        "credits": 100000,
+        "entries": 4,
+        "days": 98,
+        "net": 300000,
+        "balance": 300000,
+        "excess": 0,
+        "overdue": 300000,
+        "band": "91+",
+        "items": [
+          {
+            "id": "P01",
+            "invoice": "F01",
+            "posted": "2026-08-15",
+            "recorded": "2026-08-15",
+            "cents": 420000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "P02",
+            "invoice": "F01",
+            "posted": "2026-10-02",
+            "recorded": "2026-10-02",
+            "cents": 230050,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N01",
+            "invoice": "F01",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 100000,
+            "kind": "credit",
+            "undo": null
+          },
+          {
+            "id": "P17",
+            "invoice": "F01",
+            "posted": "2026-12-03",
+            "recorded": "2026-12-03",
+            "cents": 200000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "store": "Sur",
+        "issued": "2026-07-22",
+        "due": "2026-09-01",
+        "cents": 840000,
+        "paid": 120000,
+        "credits": 0,
+        "entries": 1,
+        "days": 97,
+        "net": 720000,
+        "balance": 720000,
+        "excess": 0,
+        "overdue": 720000,
+        "band": "91+",
+        "items": [
+          {
+            "id": "P03",
+            "invoice": "F02",
+            "posted": "2026-10-05",
+            "recorded": "2026-10-05",
+            "cents": 120000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "store": "Centro",
+        "issued": "2026-08-10",
+        "due": "2026-09-10",
+        "cents": 390000,
+        "paid": 390000,
+        "credits": 0,
+        "entries": 1,
+        "days": 88,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P04",
+            "invoice": "F03",
+            "posted": "2026-09-09",
+            "recorded": "2026-09-09",
+            "cents": 390000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "store": "Norte",
+        "issued": "2026-09-01",
+        "due": "2026-09-30",
+        "cents": 275000,
+        "paid": 80000,
+        "credits": 0,
+        "entries": 1,
+        "days": 68,
+        "net": 195000,
+        "balance": 195000,
+        "excess": 0,
+        "overdue": 195000,
+        "band": "61-90",
+        "items": [
+          {
+            "id": "P05",
+            "invoice": "F04",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 80000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "store": "Sur",
+        "issued": "2026-09-22",
+        "due": "2026-10-01",
+        "cents": 750000,
+        "paid": 750000,
+        "credits": 0,
+        "entries": 3,
+        "days": 67,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P06",
+            "invoice": "F05",
+            "posted": "2026-11-15",
+            "recorded": "2026-11-15",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "R01",
+            "invoice": "F05",
+            "posted": "2026-11-22",
+            "recorded": "2026-11-22",
+            "cents": 250000,
+            "kind": "reverse",
+            "undo": "P06"
+          },
+          {
+            "id": "P18",
+            "invoice": "F05",
+            "posted": "2026-12-07",
+            "recorded": "2026-12-07",
+            "cents": 750000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "store": "Centro",
+        "issued": "2026-10-02",
+        "due": "2026-10-30",
+        "cents": 1875025,
+        "paid": 1875025,
+        "credits": 15000,
+        "entries": 2,
+        "days": 38,
+        "net": -15000,
+        "balance": 0,
+        "excess": 15000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P07",
+            "invoice": "F06",
+            "posted": "2026-11-20",
+            "recorded": "2026-11-20",
+            "cents": 1875025,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N02",
+            "invoice": "F06",
+            "posted": "2026-11-21",
+            "recorded": "2026-11-21",
+            "cents": 15000,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "store": "Norte",
+        "issued": "2026-10-13",
+        "due": "2026-10-31",
+        "cents": 520000,
+        "paid": 540000,
+        "credits": 0,
+        "entries": 1,
+        "days": 37,
+        "net": -20000,
+        "balance": 0,
+        "excess": 20000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P08",
+            "invoice": "F07",
+            "posted": "2026-11-25",
+            "recorded": "2026-11-25",
+            "cents": 540000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F08",
+        "store": "Sur",
+        "issued": "2026-10-25",
+        "due": "2026-11-11",
+        "cents": 218499,
+        "paid": 118499,
+        "credits": 18499,
+        "entries": 2,
+        "days": 26,
+        "net": 81501,
+        "balance": 81501,
+        "excess": 0,
+        "overdue": 81501,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P09",
+            "invoice": "F08",
+            "posted": "2026-11-26",
+            "recorded": "2026-11-26",
+            "cents": 118499,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N03",
+            "invoice": "F08",
+            "posted": "2026-11-27",
+            "recorded": "2026-11-27",
+            "cents": 18499,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F09",
+        "store": "Centro",
+        "issued": "2026-11-01",
+        "due": "2026-11-15",
+        "cents": 460000,
+        "paid": 460000,
+        "credits": 0,
+        "entries": 1,
+        "days": 22,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P15",
+            "invoice": "F09",
+            "posted": "2026-11-29",
+            "recorded": "2026-12-03",
+            "cents": 460000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F10",
+        "store": "Norte",
+        "issued": "2026-11-02",
+        "due": "2026-11-29",
+        "cents": 830000,
+        "paid": 100000,
+        "credits": 0,
+        "entries": 1,
+        "days": 8,
+        "net": 730000,
+        "balance": 730000,
+        "excess": 0,
+        "overdue": 730000,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P10",
+            "invoice": "F10",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 100000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F11",
+        "store": "Sur",
+        "issued": "2026-11-05",
+        "due": "2026-11-30",
+        "cents": 1480000,
+        "paid": 330000,
+        "credits": 0,
+        "entries": 1,
+        "days": 7,
+        "net": 1150000,
+        "balance": 1150000,
+        "excess": 0,
+        "overdue": 1150000,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P11",
+            "invoice": "F11",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 330000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "store": "Centro",
+        "issued": "2026-11-09",
+        "due": "2026-12-01",
+        "cents": 120000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": 6,
+        "net": 120000,
+        "balance": 120000,
+        "excess": 0,
+        "overdue": 120000,
+        "band": "1-30",
+        "items": []
+      },
+      {
+        "id": "F13",
+        "store": "Norte",
+        "issued": "2026-11-16",
+        "due": "2026-12-05",
+        "cents": 290000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": 2,
+        "net": 290000,
+        "balance": 290000,
+        "excess": 0,
+        "overdue": 290000,
+        "band": "1-30",
+        "items": []
+      },
+      {
+        "id": "F14",
+        "store": "Sur",
+        "issued": "2026-11-22",
+        "due": "2026-12-15",
+        "cents": 960000,
+        "paid": 250000,
+        "credits": 0,
+        "entries": 1,
+        "days": -8,
+        "net": 710000,
+        "balance": 710000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P12",
+            "invoice": "F14",
+            "posted": "2026-11-28",
+            "recorded": "2026-11-28",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F15",
+        "store": "Centro",
+        "issued": "2026-11-30",
+        "due": "2026-12-29",
+        "cents": 542500,
+        "paid": 42500,
+        "credits": 0,
+        "entries": 1,
+        "days": -22,
+        "net": 500000,
+        "balance": 500000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P16",
+            "invoice": "F15",
+            "posted": "2026-12-01",
+            "recorded": "2026-12-01",
+            "cents": 42500,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "store": "Centro",
+        "issued": "2026-12-01",
+        "due": "2026-12-07",
+        "cents": 645000,
+        "paid": 600000,
+        "credits": 0,
+        "entries": 1,
+        "days": 0,
+        "net": 45000,
+        "balance": 45000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P19",
+            "invoice": "F16",
+            "posted": "2026-12-07",
+            "recorded": "2026-12-07",
+            "cents": 600000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F17",
+        "store": "Norte",
+        "issued": "2026-12-03",
+        "due": "2026-12-14",
+        "cents": 289047,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": -7,
+        "net": 289047,
+        "balance": 289047,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": []
+      }
+    ],
+    "held": [
+      {
+        "id": "P13",
+        "invoice": null,
+        "posted": "2026-11-24",
+        "recorded": "2026-11-24",
+        "cents": 81000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "missing"
+      },
+      {
+        "id": "P14",
+        "invoice": "F99",
+        "posted": "2026-11-27",
+        "recorded": "2026-11-27",
+        "cents": 75000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "unknown"
+      }
+    ]
+  },
+  {
+    "day": "2026-12-15",
+    "totals": {
+      "cents": 12035122,
+      "paid": 7490122,
+      "credits": 143499,
+      "balance": 4436501,
+      "overdue": 3036501,
+      "excess": 35000,
+      "held": 156000,
+      "retries": 1,
+      "documents": 18,
+      "open": 10,
+      "past": 7,
+      "unapplied": 2,
+      "posted": 27
+    },
+    "bands": {
+      "current": 1400000,
+      "1-30": 1935000,
+      "31-60": 81501,
+      "61-90": 0,
+      "91+": 1020000
+    },
+    "rows": [
+      {
+        "id": "F01",
+        "store": "Norte",
+        "issued": "2026-07-05",
+        "due": "2026-08-31",
+        "cents": 1250050,
+        "paid": 850050,
+        "credits": 100000,
+        "entries": 4,
+        "days": 106,
+        "net": 300000,
+        "balance": 300000,
+        "excess": 0,
+        "overdue": 300000,
+        "band": "91+",
+        "items": [
+          {
+            "id": "P01",
+            "invoice": "F01",
+            "posted": "2026-08-15",
+            "recorded": "2026-08-15",
+            "cents": 420000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "P02",
+            "invoice": "F01",
+            "posted": "2026-10-02",
+            "recorded": "2026-10-02",
+            "cents": 230050,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N01",
+            "invoice": "F01",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 100000,
+            "kind": "credit",
+            "undo": null
+          },
+          {
+            "id": "P17",
+            "invoice": "F01",
+            "posted": "2026-12-03",
+            "recorded": "2026-12-03",
+            "cents": 200000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F02",
+        "store": "Sur",
+        "issued": "2026-07-22",
+        "due": "2026-09-01",
+        "cents": 840000,
+        "paid": 120000,
+        "credits": 0,
+        "entries": 1,
+        "days": 105,
+        "net": 720000,
+        "balance": 720000,
+        "excess": 0,
+        "overdue": 720000,
+        "band": "91+",
+        "items": [
+          {
+            "id": "P03",
+            "invoice": "F02",
+            "posted": "2026-10-05",
+            "recorded": "2026-10-05",
+            "cents": 120000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F03",
+        "store": "Centro",
+        "issued": "2026-08-10",
+        "due": "2026-09-10",
+        "cents": 390000,
+        "paid": 390000,
+        "credits": 0,
+        "entries": 1,
+        "days": 96,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P04",
+            "invoice": "F03",
+            "posted": "2026-09-09",
+            "recorded": "2026-09-09",
+            "cents": 390000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F04",
+        "store": "Norte",
+        "issued": "2026-09-01",
+        "due": "2026-09-30",
+        "cents": 275000,
+        "paid": 275000,
+        "credits": 0,
+        "entries": 2,
+        "days": 76,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P05",
+            "invoice": "F04",
+            "posted": "2026-11-01",
+            "recorded": "2026-11-01",
+            "cents": 80000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "P20",
+            "invoice": "F04",
+            "posted": "2026-12-08",
+            "recorded": "2026-12-08",
+            "cents": 195000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F05",
+        "store": "Sur",
+        "issued": "2026-09-22",
+        "due": "2026-10-01",
+        "cents": 750000,
+        "paid": 750000,
+        "credits": 0,
+        "entries": 3,
+        "days": 75,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P06",
+            "invoice": "F05",
+            "posted": "2026-11-15",
+            "recorded": "2026-11-15",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "R01",
+            "invoice": "F05",
+            "posted": "2026-11-22",
+            "recorded": "2026-11-22",
+            "cents": 250000,
+            "kind": "reverse",
+            "undo": "P06"
+          },
+          {
+            "id": "P18",
+            "invoice": "F05",
+            "posted": "2026-12-07",
+            "recorded": "2026-12-07",
+            "cents": 750000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F06",
+        "store": "Centro",
+        "issued": "2026-10-02",
+        "due": "2026-10-30",
+        "cents": 1875025,
+        "paid": 1875025,
+        "credits": 15000,
+        "entries": 2,
+        "days": 46,
+        "net": -15000,
+        "balance": 0,
+        "excess": 15000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P07",
+            "invoice": "F06",
+            "posted": "2026-11-20",
+            "recorded": "2026-11-20",
+            "cents": 1875025,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N02",
+            "invoice": "F06",
+            "posted": "2026-11-21",
+            "recorded": "2026-11-21",
+            "cents": 15000,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F07",
+        "store": "Norte",
+        "issued": "2026-10-13",
+        "due": "2026-10-31",
+        "cents": 520000,
+        "paid": 540000,
+        "credits": 0,
+        "entries": 1,
+        "days": 45,
+        "net": -20000,
+        "balance": 0,
+        "excess": 20000,
+        "overdue": 0,
+        "band": "excess",
+        "items": [
+          {
+            "id": "P08",
+            "invoice": "F07",
+            "posted": "2026-11-25",
+            "recorded": "2026-11-25",
+            "cents": 540000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F08",
+        "store": "Sur",
+        "issued": "2026-10-25",
+        "due": "2026-11-11",
+        "cents": 218499,
+        "paid": 118499,
+        "credits": 18499,
+        "entries": 2,
+        "days": 34,
+        "net": 81501,
+        "balance": 81501,
+        "excess": 0,
+        "overdue": 81501,
+        "band": "31-60",
+        "items": [
+          {
+            "id": "P09",
+            "invoice": "F08",
+            "posted": "2026-11-26",
+            "recorded": "2026-11-26",
+            "cents": 118499,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N03",
+            "invoice": "F08",
+            "posted": "2026-11-27",
+            "recorded": "2026-11-27",
+            "cents": 18499,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F09",
+        "store": "Centro",
+        "issued": "2026-11-01",
+        "due": "2026-11-15",
+        "cents": 460000,
+        "paid": 460000,
+        "credits": 0,
+        "entries": 1,
+        "days": 30,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P15",
+            "invoice": "F09",
+            "posted": "2026-11-29",
+            "recorded": "2026-12-03",
+            "cents": 460000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F10",
+        "store": "Norte",
+        "issued": "2026-11-02",
+        "due": "2026-11-29",
+        "cents": 830000,
+        "paid": 830000,
+        "credits": 0,
+        "entries": 2,
+        "days": 16,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P10",
+            "invoice": "F10",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 100000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "P21",
+            "invoice": "F10",
+            "posted": "2026-12-13",
+            "recorded": "2026-12-13",
+            "cents": 730000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F11",
+        "store": "Sur",
+        "issued": "2026-11-05",
+        "due": "2026-11-30",
+        "cents": 1480000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 2,
+        "days": 15,
+        "net": 1480000,
+        "balance": 1480000,
+        "excess": 0,
+        "overdue": 1480000,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P11",
+            "invoice": "F11",
+            "posted": "2026-11-30",
+            "recorded": "2026-11-30",
+            "cents": 330000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "R02",
+            "invoice": "F11",
+            "posted": "2026-12-09",
+            "recorded": "2026-12-09",
+            "cents": 330000,
+            "kind": "reverse",
+            "undo": "P11"
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "store": "Centro",
+        "issued": "2026-11-09",
+        "due": "2026-12-01",
+        "cents": 120000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": 14,
+        "net": 120000,
+        "balance": 120000,
+        "excess": 0,
+        "overdue": 120000,
+        "band": "1-30",
+        "items": []
+      },
+      {
+        "id": "F13",
+        "store": "Norte",
+        "issued": "2026-11-16",
+        "due": "2026-12-05",
+        "cents": 290000,
+        "paid": 0,
+        "credits": 0,
+        "entries": 0,
+        "days": 10,
+        "net": 290000,
+        "balance": 290000,
+        "excess": 0,
+        "overdue": 290000,
+        "band": "1-30",
+        "items": []
+      },
+      {
+        "id": "F14",
+        "store": "Sur",
+        "issued": "2026-11-22",
+        "due": "2026-12-15",
+        "cents": 960000,
+        "paid": 250000,
+        "credits": 10000,
+        "entries": 2,
+        "days": 0,
+        "net": 700000,
+        "balance": 700000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P12",
+            "invoice": "F14",
+            "posted": "2026-11-28",
+            "recorded": "2026-11-28",
+            "cents": 250000,
+            "kind": "payment",
+            "undo": null
+          },
+          {
+            "id": "N04",
+            "invoice": "F14",
+            "posted": "2026-12-15",
+            "recorded": "2026-12-15",
+            "cents": 10000,
+            "kind": "credit",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F15",
+        "store": "Centro",
+        "issued": "2026-11-30",
+        "due": "2026-12-29",
+        "cents": 542500,
+        "paid": 42500,
+        "credits": 0,
+        "entries": 1,
+        "days": -14,
+        "net": 500000,
+        "balance": 500000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P16",
+            "invoice": "F15",
+            "posted": "2026-12-01",
+            "recorded": "2026-12-01",
+            "cents": 42500,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "store": "Centro",
+        "issued": "2026-12-01",
+        "due": "2026-12-07",
+        "cents": 645000,
+        "paid": 600000,
+        "credits": 0,
+        "entries": 1,
+        "days": 8,
+        "net": 45000,
+        "balance": 45000,
+        "excess": 0,
+        "overdue": 45000,
+        "band": "1-30",
+        "items": [
+          {
+            "id": "P19",
+            "invoice": "F16",
+            "posted": "2026-12-07",
+            "recorded": "2026-12-07",
+            "cents": 600000,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F17",
+        "store": "Norte",
+        "issued": "2026-12-03",
+        "due": "2026-12-14",
+        "cents": 289047,
+        "paid": 289047,
+        "credits": 0,
+        "entries": 1,
+        "days": 1,
+        "net": 0,
+        "balance": 0,
+        "excess": 0,
+        "overdue": 0,
+        "band": "settled",
+        "items": [
+          {
+            "id": "P22",
+            "invoice": "F17",
+            "posted": "2026-12-14",
+            "recorded": "2026-12-14",
+            "cents": 289047,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      },
+      {
+        "id": "F18",
+        "store": "Sur",
+        "issued": "2026-12-14",
+        "due": "2026-12-31",
+        "cents": 300001,
+        "paid": 100001,
+        "credits": 0,
+        "entries": 1,
+        "days": -16,
+        "net": 200000,
+        "balance": 200000,
+        "excess": 0,
+        "overdue": 0,
+        "band": "current",
+        "items": [
+          {
+            "id": "P23",
+            "invoice": "F18",
+            "posted": "2026-12-15",
+            "recorded": "2026-12-15",
+            "cents": 100001,
+            "kind": "payment",
+            "undo": null
+          }
+        ]
+      }
+    ],
+    "held": [
+      {
+        "id": "P13",
+        "invoice": null,
+        "posted": "2026-11-24",
+        "recorded": "2026-11-24",
+        "cents": 81000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "missing"
+      },
+      {
+        "id": "P14",
+        "invoice": "F99",
+        "posted": "2026-11-27",
+        "recorded": "2026-11-27",
+        "cents": 75000,
+        "kind": "payment",
+        "undo": null,
+        "issue": "unknown"
+      }
+    ]
+  }
+]

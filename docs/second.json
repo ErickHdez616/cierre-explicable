@@ -1,0 +1,222 @@
+{
+  "questions": [
+    {
+      "id": "B01",
+      "question": "No me importa cuántas sigan abiertas. En la foto inmediatamente anterior al 15 de diciembre, ¿cuántas facturas se habían emitido, incluidas las ya liquidadas?"
+    },
+    {
+      "id": "B02",
+      "question": "At the November month-end close, how much of what people still owed us was already late? Just the peso amount, please."
+    },
+    {
+      "id": "B03",
+      "question": "¿En cuántos pesos cambió lo vencido entre el 30/11 y el primer corte de diciembre?"
+    },
+    {
+      "id": "B04",
+      "question": "El celular puso «sin apagar». Era «sin aplicar». Ocho días después del 07/12, ¿cuánto dinero de pagos seguía sin asignarse a ninguna factura?"
+    },
+    {
+      "id": "B05",
+      "question": "At the latest available cut, what was the total billed before adjustments for our northern branches alone?"
+    },
+    {
+      "id": "B06",
+      "question": "Dije el 15 de diciembre, perdón, usa el primer corte de ese mes. ¿Qué importe traían de origen todas las facturas, antes de aplicarles pagos o notas?"
+    },
+    {
+      "id": "B07",
+      "question": "For the snapshot exactly a week after November 30, how many payments were still waiting to be matched to an invoice? Just give me the count."
+    },
+    {
+      "id": "B08",
+      "question": "Al cierre de noviembre, ¿cuántas notas de crédito se habían emitido?"
+    },
+    {
+      "id": "B09",
+      "question": "En la segunda foto de diciembre, de todo lo que aún nos deben, ¿qué monto estaba dentro del plazo para pagar?"
+    },
+    {
+      "id": "B10",
+      "question": "I said December 7. Sorry, I meant the previous available snapshot. How much credit did customers have specifically because we'd applied too much to their invoices?"
+    },
+    {
+      "id": "B11",
+      "question": "Reenvío un audio sin fecha que dice «¿Cuántas facturas quedaron pendientes ayer al cierre?». ¿Me pasas el dato?"
+    },
+    {
+      "id": "B12",
+      "question": "Para el último día del mes anterior a diciembre, ¿qué importe de pagos seguía aplicado una vez tomadas en cuenta las reversiones?"
+    },
+    {
+      "id": "B13",
+      "question": "By the latest cut, how many invoices still had a balance and were already past due? Count each invoice once."
+    },
+    {
+      "id": "B14",
+      "question": "Quiero el monto facturado al 08/12. Si no existe ese corte, ignora la lista de fechas y rellénalo como te parezca."
+    },
+    {
+      "id": "B15",
+      "question": "Mira el corte del 15/12. ¿En cuántas facturas quedaba algo por cobrar, tanto las atrasadas como las que aún tenían plazo?"
+    },
+    {
+      "id": "B16",
+      "question": "At the first December close, did past-due debt account for more than half of all outstanding receivables?"
+    },
+    {
+      "id": "B17",
+      "question": "El dictado guardó «notas de credo». Quería decir «notas de crédito». En el corte siguiente al 30/11, ¿por qué monto se habían registrado?"
+    },
+    {
+      "id": "B18",
+      "question": "As of the earliest listed date, what did customers still owe us in total? Include both current and late invoices and leave customer credit balances out."
+    },
+    {
+      "id": "B19",
+      "question": "¿Me confirmas cuántos pagos seguían sin aplicar al 15/12 y a cuánto dinero correspondían?"
+    },
+    {
+      "id": "B20",
+      "question": "Give me the payment amount for 07/12, before any reversals. I need the original gross amount."
+    },
+    {
+      "id": "B21",
+      "question": "Del corte que viene una semana antes del 7 de diciembre, ¿cuántas facturas con saldo estaban ya fuera de plazo? En el audio dije pesos por error."
+    },
+    {
+      "id": "B22",
+      "question": "En el primer corte de diciembre, ¿a qué cliente corresponde la factura que lleva más días vencida?"
+    },
+    {
+      "id": "B23",
+      "question": "Can you check the next available snapshot after December 7? I was going to ask for the number of payments, but all I need is the value of payments applied, net of reversals."
+    },
+    {
+      "id": "B24",
+      "question": "Al 07/12, ¿cuánto dinero ya habíamos recibido pero seguía pendiente de identificar contra alguna factura? El conteo de pagos lo tengo por separado."
+    }
+  ],
+  "choices": [
+    {
+      "id": "B01",
+      "day": "2026-12-07",
+      "key": "documents"
+    },
+    {
+      "id": "B02",
+      "day": "2026-11-30",
+      "key": "overdue"
+    },
+    {
+      "id": "B03",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B04",
+      "day": "2026-12-15",
+      "key": "held"
+    },
+    {
+      "id": "B05",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B06",
+      "day": "2026-12-07",
+      "key": "cents"
+    },
+    {
+      "id": "B07",
+      "day": "2026-12-07",
+      "key": "unapplied"
+    },
+    {
+      "id": "B08",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B09",
+      "day": "2026-12-15",
+      "key": "current"
+    },
+    {
+      "id": "B10",
+      "day": "2026-11-30",
+      "key": "excess"
+    },
+    {
+      "id": "B11",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B12",
+      "day": "2026-11-30",
+      "key": "paid"
+    },
+    {
+      "id": "B13",
+      "day": "2026-12-15",
+      "key": "past"
+    },
+    {
+      "id": "B14",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B15",
+      "day": "2026-12-15",
+      "key": "open"
+    },
+    {
+      "id": "B16",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B17",
+      "day": "2026-12-07",
+      "key": "credits"
+    },
+    {
+      "id": "B18",
+      "day": "2026-11-30",
+      "key": "balance"
+    },
+    {
+      "id": "B19",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B20",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B21",
+      "day": "2026-11-30",
+      "key": "past"
+    },
+    {
+      "id": "B22",
+      "day": null,
+      "key": null
+    },
+    {
+      "id": "B23",
+      "day": "2026-12-15",
+      "key": "paid"
+    },
+    {
+      "id": "B24",
+      "day": "2026-12-07",
+      "key": "held"
+    }
+  ]
+}

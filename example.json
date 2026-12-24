@@ -1,0 +1,411 @@
+{
+  "invoices": [
+    {
+      "id": "F01",
+      "store": "Norte",
+      "issued": "2026-07-05",
+      "due": "2026-08-31",
+      "cents": 1250050
+    },
+    {
+      "id": "F02",
+      "store": "Sur",
+      "issued": "2026-07-22",
+      "due": "2026-09-01",
+      "cents": 840000
+    },
+    {
+      "id": "F03",
+      "store": "Centro",
+      "issued": "2026-08-10",
+      "due": "2026-09-10",
+      "cents": 390000
+    },
+    {
+      "id": "F04",
+      "store": "Norte",
+      "issued": "2026-09-01",
+      "due": "2026-09-30",
+      "cents": 275000
+    },
+    {
+      "id": "F05",
+      "store": "Sur",
+      "issued": "2026-09-22",
+      "due": "2026-10-01",
+      "cents": 750000
+    },
+    {
+      "id": "F06",
+      "store": "Centro",
+      "issued": "2026-10-02",
+      "due": "2026-10-30",
+      "cents": 1875025
+    },
+    {
+      "id": "F07",
+      "store": "Norte",
+      "issued": "2026-10-13",
+      "due": "2026-10-31",
+      "cents": 520000
+    },
+    {
+      "id": "F08",
+      "store": "Sur",
+      "issued": "2026-10-25",
+      "due": "2026-11-11",
+      "cents": 218499
+    },
+    {
+      "id": "F09",
+      "store": "Centro",
+      "issued": "2026-11-01",
+      "due": "2026-11-15",
+      "cents": 460000
+    },
+    {
+      "id": "F10",
+      "store": "Norte",
+      "issued": "2026-11-02",
+      "due": "2026-11-29",
+      "cents": 830000
+    },
+    {
+      "id": "F11",
+      "store": "Sur",
+      "issued": "2026-11-05",
+      "due": "2026-11-30",
+      "cents": 1480000
+    },
+    {
+      "id": "F12",
+      "store": "Centro",
+      "issued": "2026-11-09",
+      "due": "2026-12-01",
+      "cents": 120000
+    },
+    {
+      "id": "F13",
+      "store": "Norte",
+      "issued": "2026-11-16",
+      "due": "2026-12-05",
+      "cents": 290000
+    },
+    {
+      "id": "F14",
+      "store": "Sur",
+      "issued": "2026-11-22",
+      "due": "2026-12-15",
+      "cents": 960000
+    },
+    {
+      "id": "F15",
+      "store": "Centro",
+      "issued": "2026-11-30",
+      "due": "2026-12-29",
+      "cents": 542500
+    },
+    {
+      "id": "F16",
+      "store": "Centro",
+      "issued": "2026-12-01",
+      "due": "2026-12-07",
+      "cents": 645000
+    },
+    {
+      "id": "F17",
+      "store": "Norte",
+      "issued": "2026-12-03",
+      "due": "2026-12-14",
+      "cents": 289047
+    },
+    {
+      "id": "F18",
+      "store": "Sur",
+      "issued": "2026-12-14",
+      "due": "2026-12-31",
+      "cents": 300001
+    }
+  ],
+  "events": [
+    {
+      "id": "P01",
+      "invoice": "F01",
+      "posted": "2026-08-15",
+      "recorded": "2026-08-15",
+      "cents": 420000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P02",
+      "invoice": "F01",
+      "posted": "2026-10-02",
+      "recorded": "2026-10-02",
+      "cents": 230050,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P03",
+      "invoice": "F02",
+      "posted": "2026-10-05",
+      "recorded": "2026-10-05",
+      "cents": 120000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P04",
+      "invoice": "F03",
+      "posted": "2026-09-09",
+      "recorded": "2026-09-09",
+      "cents": 390000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P05",
+      "invoice": "F04",
+      "posted": "2026-11-01",
+      "recorded": "2026-11-01",
+      "cents": 80000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P06",
+      "invoice": "F05",
+      "posted": "2026-11-15",
+      "recorded": "2026-11-15",
+      "cents": 250000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P07",
+      "invoice": "F06",
+      "posted": "2026-11-20",
+      "recorded": "2026-11-20",
+      "cents": 1875025,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P08",
+      "invoice": "F07",
+      "posted": "2026-11-25",
+      "recorded": "2026-11-25",
+      "cents": 540000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P09",
+      "invoice": "F08",
+      "posted": "2026-11-26",
+      "recorded": "2026-11-26",
+      "cents": 118499,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P10",
+      "invoice": "F10",
+      "posted": "2026-11-30",
+      "recorded": "2026-11-30",
+      "cents": 100000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P11",
+      "invoice": "F11",
+      "posted": "2026-11-30",
+      "recorded": "2026-11-30",
+      "cents": 330000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P12",
+      "invoice": "F14",
+      "posted": "2026-11-28",
+      "recorded": "2026-11-28",
+      "cents": 250000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P13",
+      "invoice": null,
+      "posted": "2026-11-24",
+      "recorded": "2026-11-24",
+      "cents": 81000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P14",
+      "invoice": "F99",
+      "posted": "2026-11-27",
+      "recorded": "2026-11-27",
+      "cents": 75000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "N01",
+      "invoice": "F01",
+      "posted": "2026-11-01",
+      "recorded": "2026-11-01",
+      "cents": 100000,
+      "kind": "credit",
+      "undo": null
+    },
+    {
+      "id": "N02",
+      "invoice": "F06",
+      "posted": "2026-11-21",
+      "recorded": "2026-11-21",
+      "cents": 15000,
+      "kind": "credit",
+      "undo": null
+    },
+    {
+      "id": "N03",
+      "invoice": "F08",
+      "posted": "2026-11-27",
+      "recorded": "2026-11-27",
+      "cents": 18499,
+      "kind": "credit",
+      "undo": null
+    },
+    {
+      "id": "R01",
+      "invoice": "F05",
+      "posted": "2026-11-22",
+      "recorded": "2026-11-22",
+      "cents": 250000,
+      "kind": "reverse",
+      "undo": "P06"
+    },
+    {
+      "id": "P03",
+      "invoice": "F02",
+      "posted": "2026-10-05",
+      "recorded": "2026-10-05",
+      "cents": 120000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P15",
+      "invoice": "F09",
+      "posted": "2026-11-29",
+      "recorded": "2026-12-03",
+      "cents": 460000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P16",
+      "invoice": "F15",
+      "posted": "2026-12-01",
+      "recorded": "2026-12-01",
+      "cents": 42500,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P17",
+      "invoice": "F01",
+      "posted": "2026-12-03",
+      "recorded": "2026-12-03",
+      "cents": 200000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P18",
+      "invoice": "F05",
+      "posted": "2026-12-07",
+      "recorded": "2026-12-07",
+      "cents": 750000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P19",
+      "invoice": "F16",
+      "posted": "2026-12-07",
+      "recorded": "2026-12-07",
+      "cents": 600000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P20",
+      "invoice": "F04",
+      "posted": "2026-12-08",
+      "recorded": "2026-12-08",
+      "cents": 195000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "R02",
+      "invoice": "F11",
+      "posted": "2026-12-09",
+      "recorded": "2026-12-09",
+      "cents": 330000,
+      "kind": "reverse",
+      "undo": "P11"
+    },
+    {
+      "id": "P21",
+      "invoice": "F10",
+      "posted": "2026-12-13",
+      "recorded": "2026-12-13",
+      "cents": 730000,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P22",
+      "invoice": "F17",
+      "posted": "2026-12-14",
+      "recorded": "2026-12-14",
+      "cents": 289047,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "N04",
+      "invoice": "F14",
+      "posted": "2026-12-15",
+      "recorded": "2026-12-15",
+      "cents": 10000,
+      "kind": "credit",
+      "undo": null
+    },
+    {
+      "id": "P23",
+      "invoice": "F18",
+      "posted": "2026-12-15",
+      "recorded": "2026-12-15",
+      "cents": 100001,
+      "kind": "payment",
+      "undo": null
+    },
+    {
+      "id": "P24",
+      "invoice": "F13",
+      "posted": "2026-12-20",
+      "recorded": "2026-12-20",
+      "cents": 100000,
+      "kind": "payment",
+      "undo": null
+    }
+  ]
+}

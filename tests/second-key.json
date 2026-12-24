@@ -1,0 +1,122 @@
+[
+  {
+    "id": "B01",
+    "day": "2026-12-07",
+    "key": "documents"
+  },
+  {
+    "id": "B02",
+    "day": "2026-11-30",
+    "key": "overdue"
+  },
+  {
+    "id": "B03",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B04",
+    "day": "2026-12-15",
+    "key": "held"
+  },
+  {
+    "id": "B05",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B06",
+    "day": "2026-12-07",
+    "key": "cents"
+  },
+  {
+    "id": "B07",
+    "day": "2026-12-07",
+    "key": "unapplied"
+  },
+  {
+    "id": "B08",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B09",
+    "day": "2026-12-15",
+    "key": "current"
+  },
+  {
+    "id": "B10",
+    "day": "2026-11-30",
+    "key": "excess"
+  },
+  {
+    "id": "B11",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B12",
+    "day": "2026-11-30",
+    "key": "paid"
+  },
+  {
+    "id": "B13",
+    "day": "2026-12-15",
+    "key": "past"
+  },
+  {
+    "id": "B14",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B15",
+    "day": "2026-12-15",
+    "key": "open"
+  },
+  {
+    "id": "B16",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B17",
+    "day": "2026-12-07",
+    "key": "credits"
+  },
+  {
+    "id": "B18",
+    "day": "2026-11-30",
+    "key": "balance"
+  },
+  {
+    "id": "B19",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B20",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B21",
+    "day": "2026-11-30",
+    "key": "past"
+  },
+  {
+    "id": "B22",
+    "day": null,
+    "key": null
+  },
+  {
+    "id": "B23",
+    "day": "2026-12-15",
+    "key": "paid"
+  },
+  {
+    "id": "B24",
+    "day": "2026-12-07",
+    "key": "held"
+  }
+]
