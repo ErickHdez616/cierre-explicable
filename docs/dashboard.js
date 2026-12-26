@@ -1,6 +1,13 @@
+import {meter} from './arco.mjs'
 import {checkAbstention,explainAbstention} from './feedback.mjs'
 
 const $=id=>document.getElementById(id)
+const paint=meter($('meter'))
+let focusStatement=false
+function openStatement(){
+ $('ledgerTitle').focus({preventScroll:true})
+ $('ledgerTitle').parentElement.scrollIntoView({block:'start'})
+}
 const text=(id,s)=>{$(id).textContent=s}
 const el=(type,s='',style='')=>{
   const n=document.createElement(type)
@@ -61,7 +68,7 @@ function detail(){
  if(!r.items.length)panel.append(el('p','Sin aplicaciones registradas al corte.'))
  panel.append(line(r.excess?'A favor':'Saldo pendiente',money(r.excess||r.balance)))
  if(r.overdue>0)panel.append(el('p',r.days+(r.days===1?' día':' días')+' de atraso al corte.'))
- if(active==='F09')panel.append(el('p',i===0?'Compara con el 7 de diciembre para ver el pago que aún no aparecía.':'El registro posterior al cierre explica por qué el saldo de noviembre era distinto.'))
+ if(active==='F09')panel.append(el('p',i===0?'El pago de F09 se registró después de este cierre.':'El pago ya figura en este cierre. La fecha de captura lo dejó fuera de noviembre.'))
 }
 function folios(){
  const rows=info[i].rows.filter(openOnly)
@@ -79,14 +86,42 @@ function folios(){
  text('visible',`${rows.length} de ${info[i].rows.length} folios visibles. El filtro solo afecta el detalle.`)
  detail()
 }
+function movement(){
+ const last=Math.max(1,i)
+ const before=info[last-1],after=info[last]
+ text('fromDay',dayLabels[before.day])
+ text('toDay',dayLabels[after.day])
+ const rows=[['balance','Saldo pendiente'],['overdue','Vencido'],['current','En plazo']]
+ $('changes').replaceChildren(...rows.map(([key,name])=>{
+   const row=el('tr')
+   const total=point=>key==='current'?point.bands.current:point.totals[key]
+   const delta=total(after)-total(before)
+   const difference=delta===0?'Sin cambio':(delta>0?'+':'−')+money(Math.abs(delta))
+   const th=el('th',name)
+   th.scope='row'
+   const cells=[el('td',money(total(before))),el('td',money(total(after))),el('td',difference)]
+   cells[0].dataset.date=dayLabels[before.day]
+   cells[1].dataset.date=dayLabels[after.day]
+   cells[2].dataset.date='Cambio'
+   row.append(th,...cells)
+   return row
+ }))
+}
 function update(){
+ movement()
  const {day,totals:t,bands,held}=info[i]
- for(const [j,btn] of [...$('cuts').children].entries())btn.setAttribute('aria-pressed',String(i===j))
- text('asof','Al '+longDate(day)+' de 2026')
+ for(const controls of ['cuts','ledgerCuts']){
+  for(const [j,btn] of [...$(controls).children].entries())btn.setAttribute('aria-pressed',String(i===j))
+ }
+ text('asof',longDate(day)+' de 2026')
  text('total',money(t.balance))
  text('overdue',money(t.overdue))
  text('current',money(bands.current))
  const part=t.balance?t.overdue/t.balance:0
+ const rate=percentage(part)
+ $('debt').replaceChildren(document.createTextNode(rate.replace('%','')),el('span','%'))
+ $('debtLine').replaceChildren(el('span',money(t.overdue)+' de '),el('span',money(t.balance)+' MXN'))
+ paint(part)
  $('fraction').style.width=(100*part)+'%'
  text('ageCount',t.balance?percentage(part)+' vencido':'Sin saldo abierto')
  text('dueCount',`${t.past} de ${t.open} facturas abiertas tienen atraso.`)
@@ -103,7 +138,7 @@ function update(){
    const compare=k=>{const d=t[k]-prev.totals[k]
     return d===0?'se mantiene':(d>0?'sube ':'baja ')+money(Math.abs(d))}
    text('change',`Frente al ${longDate(prev.day)}, el saldo pendiente ${compare('balance')} y el monto vencido ${compare('overdue')}.`)
- }else text('change',`Al corte hay ${money(t.held)} en pagos sin aplicar. Se mantienen aparte hasta identificar las facturas. El pago repetido se contó una sola vez.`)
+ }else text('change',`Del 30 de noviembre al 7 de diciembre bajó el saldo, pero creció la parte vencida. Al primer corte quedaron ${money(t.held)} en pagos sin aplicar.`)
  const steps=[['Emitido',t.cents],['− Pagos netos',t.paid],['− Notas de crédito',t.credits],['+ Saldo a favor',t.excess],['= Pendiente',t.balance]]
  $('water').replaceChildren(...steps.map(([a,b])=>labeled(a,money(b))))
  text('pending',`Ver ${t.unapplied} pagos sin aplicar por ${money(t.held)}`)
@@ -128,8 +163,8 @@ function lab(){
  text('batch',x.id+' / '+(j<40?'Primer lote':'Lote independiente'))
  text('savedTitle',f?f.label:'Elección guardada')
  text('savedAmount',f?f.value:'Sin cifra')
- text('meaning',f?'Corte del '+longDate(x.day)+' de 2026. Todas las sucursales.':'Nota del taller. '+explainAbstention(x.id))
- text('reference',f?f.ref:'day = null  /  key = null')
+ text('meaning',f?'Corte del '+longDate(x.day)+' de 2026. Todas las sucursales.':''+explainAbstention(x.id))
+ text('reference',f?f.ref:'Esta consulta requiere otra referencia.')
  $('source').hidden=!f
  $('proposedDay').value=''
  $('metric').value=''
@@ -143,7 +178,7 @@ function review(){
  if(skip){text('checkText',checkAbstention(x,info,money));return}
  const f=fact(d,k)
  if(!f){text('checkText','Para abstenerte, marca «Sin selección» en los dos campos.');return}
- text('checkText',f.label+' · '+longDate(d)+' · '+f.value+'. '+(d===x.day&&k===x.key?'Coincide con la referencia esperada.':'El dato existe, pero la referencia difiere de la esperada. Revisa periodo, unidad y alcance.'))
+ text('checkText',f.label+' · '+longDate(d)+' · '+f.value+'. '+(d===x.day&&k===x.key?'Coincide con la referencia esperada.':'El dato existe, pero la referencia difiere de la esperada. Revisa el periodo, la unidad y el alcance.'))
 }
 function example(){
  const x=selected()
@@ -160,7 +195,9 @@ function swap(){
  if(page==='saldos')update()
  if(page==='laboratorio')lab()
  document.title='Cierre explicable · '+document.querySelector('main section:not([hidden]) h1').textContent
- window.scrollTo(0,0)
+ if(focusStatement&&page==='saldos')openStatement()
+ else window.scrollTo(0,0)
+ focusStatement=false
 }
 async function start(){
  const [snap,a,b,c]=await Promise.all(['snapshots.json','tasks.json','choices.json','second.json'].map(json))
@@ -172,12 +209,17 @@ async function start(){
  i=Math.max(0,info.findIndex(s=>s.day===initial.get('day')))
  if(info[i].rows.some(r=>r.id===initial.get('folio')))active=initial.get('folio')
  for(const [j,d] of info.entries()){
-  const button=el('button',dayLabels[d.day])
-  button.type='button'
-  button.onclick=()=>{i=j;update()}
-  $('cuts').append(button)
+  for(const controls of ['cuts','ledgerCuts']){
+   const button=el('button',dayLabels[d.day])
+   button.type='button'
+   button.setAttribute('aria-label',longDate(d.day)+' de 2026')
+   button.onclick=()=>{i=j;update()}
+   $(controls).append(button)
+  }
  }
+ $('breakdown').onclick=openStatement
  $('filter').onchange=folios
+ $('skip').onclick=()=>$('work').focus()
  $('question').onchange=lab
  for(const q of questions)opt('question',q.id,q.id+' · '+q.question.slice(0,54)+(q.question.length>54?'…':''))
  if(questions.some(q=>q.id===initial.get('q')))$('question').value=initial.get('q')
@@ -196,6 +238,7 @@ async function start(){
    }
  }
  $('source').onclick=()=>{
+  focusStatement=true
   i=Math.max(0,info.findIndex(s=>s.day===selected().day))
   $('filter').value='all'
  }
@@ -207,5 +250,5 @@ async function start(){
 }
 start().catch(()=>{
  $('load').hidden=false
- text('load','No se pudieron leer los datos. Abre la demostración desde un servidor web y recarga la página.')
+ text('load','No se pudieron leer los cierres. Vuelve a cargar la página o consulta el archivo de saldos.')
 })

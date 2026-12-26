@@ -3,25 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Compara tres cortes de facturas ficticias. Rastrea pagos, prueba una hoja de cálculo y examina 64 consultas de IA con respuestas guardadas.">
-  <title>Cierre explicable</title>
+  <meta name="description" content="Estado de cuentas por cobrar en MXN. Variaciones entre cierres, antigüedad de la deuda y conciliación por factura.">
+  <meta name="referrer" content="no-referrer"><title>Cierre explicable · Cuentas por cobrar</title>
   <link rel="stylesheet" href="screen.css">
   <script type="module" src="dashboard.js"></script>
 </head>
-<body>
+<body><button id="skip" type="button">Ir al contenido</button>
 <header><div class="wide">
   <a href="#saldos" class="home"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 4h17m-17 6h11M2 16h8M2 22h6"/><path d="m13 19 4 4 9-12"/></svg>Cierre explicable</a>
-  <nav aria-label="Contenido"><a href="#saldos">Saldos</a><a href="#laboratorio">Prueba de IA</a><a href="#ejercicio">Clase</a></nav>
+  <nav aria-label="Contenido"><a href="#saldos">Saldos</a><a href="#laboratorio">Consultas con IA</a><a href="#ejercicio">Hoja de cálculo</a></nav>
 </div></header>
-<main class="wide">
-  <p id="load" role="status">Leyendo los cortes locales…</p>
-  <noscript>Activa JavaScript para explorar los ejemplos o utiliza los archivos de datos de este proyecto.</noscript>
+<main class="wide" tabindex="-1" id="work">
+  <p id="load" role="status">Leyendo los saldos…</p>
+  <noscript>Activa JavaScript para consultar los saldos o descarga el archivo de movimientos.</noscript>
   <section id="balance" hidden>
-    <div class="flex title">
-      <div><p class="over">Ejercicio administrativo &nbsp;/&nbsp; MXN</p><h1>Cuentas por cobrar</h1></div>
-      <div class="right"><p class="mini">Elige el corte de 2026</p><div role="group" aria-label="Fecha de corte" id="cuts" class="switch"></div></div>
+    <div class="cover" id="cover">
+      <div class="gauge">
+        <canvas id="meter" aria-hidden="true" width="1200" height="760"></canvas>
+        <div class="measure">
+          <h1>Cartera vencida</h1>
+          <div class="reading" aria-live="polite" aria-atomic="true">
+            <p id="debt"></p>
+            <p id="debtLine"></p>
+          </div>
+          <div role="group" aria-label="Fecha de corte" id="cuts" class="switch"></div>
+        </div>
+        <span class="end overdueEnd">Vencido</span>
+        <span class="end currentEnd">En plazo</span>
+      </div>
+      <button id="breakdown" type="button"><span>Ver desglose en pesos</span>
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true"><path d="m3 6 7 7 7-7" stroke="currentColor" stroke-width="2.2"/></svg>
+      </button>
     </div>
-    <div class="duo">
+    <div class="flex title">
+      <h2 id="ledgerTitle" tabindex="-1">Cuentas por cobrar</h2>
+      <div class="right"><p class="mini">Cierre de 2026</p><div role="group" aria-label="Fecha de corte" id="ledgerCuts" class="switch"></div></div>
+    </div>
+    <div class="duo statement">
       <section class="card primary">
         <p class="over" id="asof"></p>
         <h2>Saldo pendiente</h2><strong class="big" id="total"></strong>
@@ -38,9 +56,16 @@
         <div class="foot">La fecha de vencimiento todavía cuenta como día en plazo.</div>
       </section>
     </div>
-    <div class="note"><div class="circle" aria-hidden="true">i</div><p id="change" role="status"></p></div>
+    <section class="delta" aria-labelledby="compareTitle">
+    <div class="flex"><h2 id="compareTitle">Variación entre cierres</h2><span class="units">MXN</span></div>
+    <table>
+      <thead><tr><th scope="col">Concepto</th><th id="fromDay" scope="col">Inicio</th><th id="toDay" scope="col">Fin</th><th scope="col">Cambio</th></tr></thead>
+      <tbody id="changes"></tbody>
+    </table>
+    <p id="change" role="status"></p>
+  </section>
     <section aria-labelledby="calc">
-      <div class="flex section"><h2 id="calc">Composición del saldo</h2><a href="snapshots.csv" download>Datos para análisis (.csv) ↓</a></div>
+      <div class="flex section"><h2 id="calc">Composición del saldo</h2><a href="snapshots.csv" download="saldos-MXN.csv">Descargar saldos · CSV</a></div>
       <div id="water" class="box"></div>
       <details><summary id="pending"></summary><div id="held"></div></details>
     </section>
@@ -49,22 +74,22 @@
       <div><div id="folios" class="box" role="group" aria-label="Selecciona un folio"></div><p id="visible"></p></div>
       <section class="card" id="trace" aria-live="polite"></section>
     </div>
-    <p class="case">Prueba con F09 y cambia del 30 de noviembre al 7 de diciembre. El pago se capturó después del primer cierre. Los totales superiores siempre incluyen las tres sucursales.</p>
+    <p class="case">F09 conserva el saldo de noviembre porque el pago se registró en diciembre. Cada cierre incluye las tres sucursales y solo los movimientos disponibles en esa fecha.</p>
   </section>
   <section id="lab" hidden>
-    <div class="title"><p class="over">Prueba de IA &nbsp;/&nbsp; Español e inglés</p><h1>¿Qué cifra pidió?</h1>
-    <p>Una IA eligió la fecha y el indicador, sin ver los importes. Comprueba sus respuestas guardadas contra los datos del cierre.</p></div>
+    <div class="title"><p class="over">64 consultas en español e inglés</p><h1>Fecha e indicador</h1>
+    <p>Para cada consulta, el modelo eligió una fecha y un indicador sin ver importes. El saldo proviene del cierre registrado.</p></div>
     <div class="duo lab">
       <section class="card">
-        <label for="question" class="over">Pregunta de práctica</label>
+        <label for="question" class="over">Consulta</label>
         <select id="question"></select>
         <blockquote id="phrase"></blockquote>
-        <div class="flex"><button type="button" class="light" id="previous">← Anterior</button><button type="button" class="dark" id="next">Siguiente →</button></div>
+        <div class="flex"><button type="button" class="light" id="previous">Anterior</button><button type="button" class="dark" id="next">Siguiente</button></div>
         <div class="line"></div>
-        <h2>Tu interpretación</h2>
-        <p>Elige un indicador de un solo corte para todas las sucursales. Si la pregunta requiere otra consulta, otro cálculo o una aclaración, marca «Sin selección» en ambos campos.</p>
+        <h2>Criterio de consulta</h2>
+        <p>Cada referencia corresponde a una fecha y un indicador de las tres sucursales. Para una consulta ambigua o que requiera varios datos, usa «Sin selección» en ambos campos.</p>
         <div class="fields"><label>Fecha<select id="proposedDay"></select></label><label>Indicador<select id="metric"></select></label></div>
-        <button class="dark" id="check" type="button">Comprobar</button>
+        <button class="dark" id="check" type="button">Comparar con el registro</button>
         <p id="checkText" role="status"></p>
       </section>
       <section class="card choice">
@@ -73,34 +98,34 @@
         <p class="amount" id="savedAmount"></p>
         <p id="meaning"></p>
         <code id="reference"></code>
-        <p><a id="source" href="#saldos">Abrir el corte →</a></p>
+        <p><a id="source" href="#saldos">Abrir el corte</a></p>
         <div class="line"></div>
-        <h2>Una referencia válida puede ser incorrecta</h2>
-        <p>Prueba otra fecha con la misma pregunta. La cifra puede existir y corresponder a un cierre distinto del solicitado.</p>
-        <button type="button" id="wrong" class="light">Probar otra referencia</button>
+        <h2>Un importe, otra fecha</h2>
+        <p>Un valor de otra fecha puede cuadrar en la contabilidad y responder a una pregunta distinta.</p>
+        <button type="button" id="wrong" class="light">Contrastar otra fecha</button>
         <p id="other" role="status"></p>
       </section>
     </div>
-    <p class="case">En estos datos sintéticos, el primer intento coincidió con la clave en 42 selecciones y 22 abstenciones. Otro agente preparó 24 de los 64 ejemplos sin ver el primer lote. La comparación automática aquí usa las elecciones guardadas que coincidieron con la clave. Las notas del taller se añadieron después de evaluar las respuestas. No hay un modelo en vivo.</p>
+    <p class="case">En las 64 consultas hubo 42 selecciones y 22 abstenciones correctas. El primer lote reunió 40 preguntas y reservé otras 24 para una segunda revisión independiente. Añadí las notas después de calificar las respuestas.</p>
   </section>
   <section id="lesson" hidden>
-    <div class="title"><p class="over">Clase de 20 minutos &nbsp;/&nbsp; Nivel intermedio</p><h1>Una fecha cambia la lectura</h1>
-    <p>Practica con el cierre de noviembre. Comprueba qué cambia al pasar un día sin registrar pagos.</p></div>
+    <div class="title"><p class="over">Taller de cierre · 20 minutos</p><h1>El vencimiento de F11</h1>
+    <p>El 30 de noviembre F11 sigue al corriente. Un día después, la misma deuda ya está vencida.</p></div>
     <div class="duo">
-      <div class="card"><p class="over">01 &nbsp;/&nbsp; Hoja de cálculo</p><h2>¿Qué pasa con F11?</h2>
-        <p>La factura vence el 30 de noviembre. Modifica E5 al 1 de diciembre. Compara el saldo vencido y el saldo abierto. Restablece la fecha y captura 4,600 en E19 para simular el pago de F09.</p>
-        <p><a class="dark" href="practica.xlsx" download>Descargar ejercicio (.xlsx) ↓</a></p>
-        <details><summary>Comprobar los resultados</summary><p>Sin pagos nuevos, el vencido sube de $34,365.01 a $45,865.01. El saldo abierto se mantiene en $62,490.01. Al volver al 30 de noviembre y simular el pago, el vencido baja a $29,765.01. Si falta un dato obligatorio, la hoja indica que el total no está disponible.</p></details>
+      <div class="card"><p class="over">01 &nbsp;/&nbsp; Hoja de cálculo</p><h2>Del 30 de noviembre al 1 de diciembre</h2>
+        <p>La fecha de corte está en E5. Al moverla al 1 de diciembre, F11 cambia de grupo sin modificar el total. El pago de F09 se registra en E19 y asciende a 4,600 MXN.</p>
+        <p><a class="dark" href="practica.xlsx" download="cierre-MXN.xlsx">Descargar hoja · XLSX</a></p>
+        <details><summary>Comprobar los resultados</summary><p>Sin pagos nuevos, el vencido sube de $34,365.01 a $45,865.01. El saldo abierto se mantiene en $62,490.01. Al registrar el pago al 30 de noviembre, el vencido baja a $29,765.01. Si falta un dato obligatorio, la hoja indica que el total no está disponible.</p></details>
       </div>
       <div class="card"><p class="over">02 &nbsp;/&nbsp; Análisis de datos</p><h2>¿Por qué no sumamos los tres cortes?</h2>
         <p>Importa los saldos por factura y fecha. Filtra por un solo corte. Suma el campo <code>balance</code> y divide entre 100 para convertir centavos a pesos. Distingue un folio de una fila.</p>
-        <p><a class="dark" href="snapshots.csv" download>Descargar 50 filas (.csv) ↓</a></p>
+        <p><a class="dark" href="snapshots.csv" download="saldos-MXN.csv">Descargar 50 filas · CSV</a></p>
         <details><summary>Comprobar los resultados</summary><p>F01 aparece en los tres cortes. Al 7 de diciembre solo debes usar su saldo de $3,000. El total general de ese día es $51,305.48. Sumar el saldo del mismo folio en distintas fechas lo contaría varias veces.</p></details>
       </div>
     </div>
-    <p class="case">Para explicárselo a otra persona, elige un pago con captura posterior al corte y muestra cómo comprobar qué información estaba disponible en cada fecha.</p>
+    <p class="case">Los tres cierres se reconstruyen por fecha de captura. El pago de F09 explica por qué la fecha de la operación no basta.</p>
   </section>
 </main>
-<footer class="wide flex"><span>Simulación sin datos personales · Importes en pesos mexicanos</span><a href="https://github.com/ErickHdez616/cierre-explicable">Método y pruebas ↗</a></footer>
+<footer class="wide flex"><span>Erick Hernández · Generé los movimientos en MXN para reconstruir tres cierres.</span><a href="https://github.com/ErickHdez616/cierre-explicable">Método y código</a></footer>
 </body>
 </html>

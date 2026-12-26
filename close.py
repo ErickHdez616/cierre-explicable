@@ -145,7 +145,7 @@ def load(path=ROOT / 'example.json'):
 
 
 def build():
-    # The static demo can only be generated from the included example.
+    # Only export the included ledger.
     dest = ROOT / 'docs'
     data = load()
     history = [report(data, day) for day in DATES]
@@ -166,11 +166,12 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('--as-of', default=DATES[0])
     p.add_argument('--file', type=Path, default=ROOT / 'example.json')
-    p.add_argument('--demo', action='store_true', help='Regenerate only synthetic files')
+    p.add_argument('--export', action='store_true', help='Regenerate only synthetic files')
+    p.add_argument('--demo', action='store_true', dest='export', help=argparse.SUPPRESS)
     args = p.parse_args()
-    if args.demo:
+    if args.export:
         if args.file != ROOT / 'example.json' or args.as_of != DATES[0]:
-            p.error('--demo always uses the included inputs')
+            p.error('--export always uses the included inputs')
         build()
     else:
         print(json.dumps(report(load(args.file), args.as_of), ensure_ascii=False, indent=2))

@@ -3,7 +3,7 @@ const notes=Object.freeze({
   Q04:'Para contar las facturas liquidadas sin saldo a favor hay que filtrar los folios del corte.',
   Q08:'La pregunta pide una sucursal. El indicador disponible reúne las tres.',
   Q14:'La antigüedad media requiere calcular un promedio a partir de las facturas.',
-  Q18:'El ejercicio no registra el impuesto por factura.',
+  Q18:'El registro no incluye impuestos por factura.',
   Q19:'Falta el corte del 14 de diciembre. No se sustituye por el del día 15.',
   Q20:'Hace falta saber a qué fecha se refieren los pagos.',
   Q27:'Identificar la sucursal con más saldo vencido exige agrupar por sucursal y comparar.',
@@ -31,16 +31,16 @@ export function explainAbstention(id){
 
 export function checkAbstention(choice,cuts,money){
   if(choice.day!==null||choice.key!==null)
-    return 'Revisa la pregunta. En este ejercicio hay un indicador y un corte disponibles.'
+    return 'Revisa la pregunta. La consulta corresponde a un indicador y un corte.'
   const explanation='Coincide con la clave. '+explainAbstention(choice.id)
   if(choice.id!=='B03')return explanation
 
-  // Separate arithmetic demonstration. The operation is outside the one-reference exercise.
+  // Compute the difference separately from the stored single-field answer.
   const values=['2026-11-30','2026-12-07'].map(day=>{
     const records=cuts.filter(c=>c.day===day)
     return records.length===1?records[0].totals?.overdue:null
   })
   if(!values.every(n=>Number.isSafeInteger(n)&&n>=0))return explanation
   const [nov,dec]=values
-  return explanation+' Cálculo aparte del taller. '+money(dec)+' (7 dic) − '+money(nov)+' (30 nov) = '+money(dec-nov)+'.'
+  return explanation+' Diferencia entre cortes. '+money(dec)+' (7 dic) − '+money(nov)+' (30 nov) = '+money(dec-nov)+'.'
 }
